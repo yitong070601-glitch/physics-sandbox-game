@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topple Yard — Physics Sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0f172a; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  header { background: #1f2937; color: #f8fafc; padding: 8px 14px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 19px; margin: 0; letter-spacing: 0.4px; }
+  header h1 span { color: #f59e0b; }
+  header .tag { font-size: 12px; color: #cbd5e1; }
+  #toolbar { background: #111827; padding: 8px 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #toolbar .group-label { color: #9ca3af; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; margin-right: 2px; }
+  #toolbar button { background: #374151; color: #f8fafc; border: 1px solid #4b5563; border-radius: 8px; padding: 7px 11px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  #toolbar button:hover { background: #4b5563; }
+  #toolbar button.active { background: #f59e0b; border-color: #f59e0b; color: #111827; font-weight: 700; }
+  #toolbar button .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.35); }
+  #toolbar button kbd { background: rgba(0,0,0,0.28); border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+  #toolbar button.active kbd { background: rgba(0,0,0,0.18); }
+  #toolbar .sep { width: 1px; height: 26px; background: #374151; margin: 0 4px; }
+  #toolbar button.control { background: #0e7490; border-color: #0e7490; }
+  #toolbar button.control:hover { background: #155e75; }
+  #toolbar button.danger { background: #7f1d1d; border-color: #7f1d1d; }
+  #toolbar button.danger:hover { background: #991b1b; }
+  #hint { color: #9ca3af; font-size: 13px; margin-left: auto; }
+  #stage { flex: 1; position: relative; min-height: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  footer { background: #1f2937; color: #cbd5e1; font-size: 12.5px; padding: 6px 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  footer b { color: #f8fafc; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>TOPPLE <span>YARD</span></h1>
+    <span class="tag">a physics sandbox — build it, run it, break it</span>
+  </header>
+  <div id="toolbar" role="toolbar" aria-label="Build tools">
+    <span class="group-label">Build</span>
+    <span id="tools"></span>
+    <span class="sep"></span>
+    <span class="group-label">Spawn</span>
+    <span id="presets"></span>
+    <span class="sep"></span>
+    <button id="runBtn" class="control">Pause</button>
+    <button id="gravBtn" class="control">Gravity: On</button>
+    <button id="clearBtn" class="danger">Clear</button>
+    <button id="titleBtn">Reset demo</button>
+    <span id="hint"></span>
+  </div>
+  <div id="stage">
+    <canvas id="game" aria-label="Topple Yard physics sandbox: build structures with the toolbar, run the simulation, and watch them collapse or drive"></canvas>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+  <footer>
+    <span><b>Mouse</b> — pick a tool, click / drag on the yard</span>
+    <span><b>Keys</b> — 1–8 tools · Space run/pause · G gravity · C clear · R tower</span>
+    <span><b>Goal</b> — build a tower, a bridge or a car that survives… or enjoy watching it fall</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
